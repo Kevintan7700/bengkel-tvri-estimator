@@ -1,0 +1,1509 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BENGKEL LAS LISTRIK TVRI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0b1210;
+    color: #e8eee9;
+    text-transform: uppercase;
+}
+
+.main {
+    width: 100%;
+    padding: 24px;
+}
+
+/* HEADER BENGKEL */
+
+.business-header {
+    background: linear-gradient(135deg, #14251b, #101a16);
+    border: 1px solid #35513d;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.header-top {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 255px 255px;
+    align-items: stretch;
+    gap: 20px;
+}
+
+.business-brand {
+    min-width: 200px;
+}
+
+.business-brand {
+    background: linear-gradient(145deg, #12251b, #0d1813);
+    border: 1px solid #345343;
+    border-radius: 14px;
+    box-sizing: border-box;
+    min-height: 145px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.business-brand .business-contact {
+    border-top: 1px solid rgba(226,182,95,.28);
+    padding-top: 10px;
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 18px;
+    font-size: 11px;
+    color: #a8b9ad;
+}
+
+.business-brand .business-contact span {
+    color: #e2b65f;
+    font-weight: 800;
+    margin-right: 5px;
+}
+
+.business-name {
+    color: #e5c27d;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: .4px;
+    line-height: 1.4;
+}
+
+.business-type {
+    color: #c8e6d0;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+/* JAM */
+
+.clock-box {
+    background: linear-gradient(145deg, #101a15, #0b1210);
+    border: 1px solid rgba(214,173,104,.28);
+    border-radius: 16px;
+    width: 255px;
+    height: 145px;
+    min-width: 255px;
+    box-sizing: border-box;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    position: relative;
+    overflow: hidden;
+}
+
+.clock-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20%;
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d6ad68,
+        transparent
+    );
+}
+
+.clock-label {
+    color: #b5c2b8;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+#medanClock {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #e4bd77;
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+#medanDate {
+    color: #91a397;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+/* KRITIK DAN SARAN */
+
+.feedback-box {
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        #49351b,
+        #2d2315,
+        #171a14
+    );
+    border: 2px solid #e2b65f;
+    border-radius: 16px;
+    width: 255px;
+    height: 145px;
+    min-width: 255px;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    box-shadow:
+        0 0 18px rgba(226,182,95,.20),
+        inset 0 0 18px rgba(226,182,95,.06);
+    animation: feedbackGlow 3s ease-in-out infinite;
+}
+
+.feedback-tag {
+    display: inline-block;
+    background: #e2b65f;
+    color: #17120a;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin: 0 auto 6px;
+}
+
+.feedback-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: #f2d18b;
+    letter-spacing: .7px;
+    line-height: 1.2;
+}
+
+.feedback-description {
+    font-size: 11px;
+    color: #d1c3a2;
+    line-height: 1.35;
+    margin-top: 4px;
+}
+
+.feedback-phone {
+    font-size: 18px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: .5px;
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(226,182,95,.35);
+    white-space: nowrap;
+}
+
+.feedback-footer {
+    font-size: 9px;
+    color: #e2b65f;
+    margin-top: 4px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+@keyframes feedbackGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 12px rgba(226,182,95,.15),
+            inset 0 0 12px rgba(226,182,95,.03);
+    }
+
+    50% {
+        box-shadow:
+            0 0 24px rgba(226,182,95,.30),
+            inset 0 0 18px rgba(226,182,95,.08);
+    }
+}
+
+/* INFORMASI BENGKEL */
+
+.business-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 30px;
+    border-top: 1px solid #33483a;
+    padding-top: 14px;
+    margin-top: 20px;
+    color: #a8b9ad;
+    font-size: 12px;
+}
+
+.business-contact span {
+    color: #d6ad68;
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+/* RUNNING TEXT */
+
+.topbar {
+    margin-bottom: 25px;
+}
+
+.running-text-box {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #14251b, #101a16);
+    border: 1px solid rgba(214,173,104,.35);
+    border-radius: 12px;
+    padding: 0 14px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.16);
+}
+
+.running-text-static {
+    flex: 0 0 auto;
+    color: #e5c27d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .35px;
+    white-space: nowrap;
+}
+
+.running-text-separator {
+    color: #b68a43;
+    font-weight: 800;
+    flex: 0 0 auto;
+}
+
+.running-text-window {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.running-text-track {
+    display: block;
+    width: 100%;
+    white-space: nowrap;
+    color: #d5e6df;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .35px;
+}
+
+.running-text-track span {
+    display: inline-block;
+    position: relative;
+    left: 100%;
+    animation: motto-scroll 24s linear infinite;
+}
+
+.running-text-window:hover .running-text-track span {
+    animation-play-state: paused;
+}
+
+@keyframes motto-scroll {
+    from { left: 100%; }
+    to { left: -100%; }
+}
+
+@media(max-width:900px) {
+    .running-text-box { gap: 8px; }
+    .running-text-static { font-size: 10px; }
+    .running-text-track { font-size: 11px; }
+}
+
+@media(max-width:600px) {
+    .running-text-box { flex-direction: row; align-items: center; padding: 8px 10px; gap: 6px; }
+    .running-text-static { font-size: 9px; }
+    .running-text-separator { display: block; }
+    .running-text-window { width: auto; flex: 1 1 auto; }
+}
+
+/* SUMMARY */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #121d18;
+    border: 1px solid #26382e;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.card-label {
+    color: #8da296;
+    font-size: 13px;
+}
+
+.card-value {
+    font-size: 25px;
+    font-weight: 700;
+    margin-top: 15px;
+    color: #edf7ef;
+    word-break: break-word;
+}
+
+.card-value.green {
+    color: #a8e0ba;
+}
+
+.card-value.gold {
+    color: #e4c17e;
+}
+
+/* CONTENT */
+
+.content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 20px;
+}
+
+.panel {
+    background: #121d18;
+    border: 1px solid #26382e;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.panel-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 12px;
+    color: #91a397;
+    display: block;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    background: #0b1210;
+    border: 1px solid #2c4034;
+    color: white;
+    padding: 12px;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    text-transform: uppercase;
+}
+
+input:focus {
+    border-color: #72b88a;
+}
+
+/* GRID INFORMASI PROYEK */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    min-width: 0;
+}
+
+/* MATERIAL */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    font-size: 11px;
+    text-align: left;
+    color: #819489;
+    padding: 12px 8px;
+    border-bottom: 1px solid #293a30;
+}
+
+td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #223129;
+    font-size: 13px;
+}
+
+td input {
+    min-width: 75px;
+    padding: 9px 7px;
+    font-size: 12px;
+}
+
+.material-name {
+    min-width: 150px;
+}
+
+.total-cell {
+    white-space: nowrap;
+    font-weight: 600;
+    color: #b8e6c6;
+}
+
+.delete-btn {
+    border: none;
+    background: #3a211f;
+    color: #ffaaa0;
+    padding: 9px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.add-btn {
+    background: #1b3627;
+    border: 1px solid #3d664c;
+    color: #b9e4c6;
+    padding: 12px 15px;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+.add-btn:hover {
+    background: #284a35;
+}
+
+/* TOTAL */
+
+.total-box {
+    background: linear-gradient(145deg, #1c3829, #13251b);
+    border: 1px solid #365e45;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.total-box small {
+    color: #a9c8b2;
+}
+
+.total-box h2 {
+    font-size: 30px;
+    margin: 14px 0;
+    color: #d7f3df;
+    word-break: break-word;
+}
+
+.total-box p {
+    color: #95b09d;
+    font-size: 12px;
+}
+
+/* BUTTON */
+
+.action-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.print-btn {
+    background: #c5e5ce;
+    color: #102017;
+}
+
+.reset-btn {
+    background: #202c25;
+    color: #b4c4b9;
+    border: 1px solid #34463a;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+
+    .header-top {
+        grid-template-columns: 255px 255px;
+        justify-content: center;
+    }
+
+    .business-brand {
+        grid-column: 1 / -1;
+        min-height: 145px;
+    }
+
+    .feedback-box {
+        min-width: 0;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:700px) {
+
+    .main {
+        padding: 15px;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .business-header {
+        padding: 18px;
+    }
+
+    .header-top {
+        grid-template-columns: 1fr;
+    }
+
+    .business-brand {
+        grid-column: auto;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .business-name {
+        font-size: 20px;
+    }
+
+    .clock-box,
+    .feedback-box {
+        width: 100%;
+        min-width: 0;
+        height: 145px;
+    }
+
+    .feedback-phone {
+        font-size: 18px;
+    }
+
+    .business-contact {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    table {
+        min-width: 700px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+
+/* PRINT */
+
+@media print {
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .add-btn,
+    .delete-btn,
+    .action-btn,
+    .status {
+        display: none !important;
+    }
+
+    .main {
+        padding: 0;
+    }
+
+    .business-header,
+    .panel,
+    .total-box,
+    .card,
+    .clock-box,
+    .feedback-box {
+        background: white;
+        color: black;
+        border: 1px solid #ccc;
+        box-shadow: none;
+        animation: none;
+    }
+
+    .business-name,
+    .business-type,
+    .business-contact,
+    .card-value,
+    .total-cell,
+    .total-box h2,
+    #medanClock,
+    #medanDate,
+    .feedback-title,
+    .feedback-description,
+    .feedback-phone,
+    .feedback-footer,
+    .feedback-tag {
+        color: black;
+    }
+
+    input {
+        color: black;
+        background: white;
+        border: none;
+        padding: 0;
+    }
+
+    label,
+    .card-label,
+    .total-box small {
+        color: black;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="main">
+
+<!-- HEADER -->
+
+<header class="business-header">
+
+    <div class="header-top">
+
+        <!-- NAMA BENGKEL -->
+
+        <div class="business-brand">
+
+            <div class="business-name">
+                BENGKEL LAS LISTRIK TVRI
+            </div>
+
+            <div class="business-type">
+                BESI HITAM DAN STAINLESS STEEL
+            </div>
+
+            <div class="business-contact">
+                <div><span>ALAMAT:</span> JALAN KAPTEN JAMIL LUBIS, MEDAN TEMBUNG</div>
+                <div><span>NO HP:</span> 0853-5981-9989</div>
+            </div>
+
+        </div>
+
+        <!-- JAM MEDAN -->
+
+        <div class="clock-box">
+
+            <div class="clock-label">
+                MEDAN · WIB (GMT+7)
+            </div>
+
+            <div id="medanClock">
+                00:00:00
+            </div>
+
+            <div id="medanDate"></div>
+
+        </div>
+
+        <!-- KRITIK DAN SARAN -->
+
+        <div class="feedback-box">
+
+            <div class="feedback-tag">
+                CUSTOMER FEEDBACK
+            </div>
+
+            <div class="feedback-title">
+                KRITIK &amp; SARAN
+            </div>
+
+            <div class="feedback-description">
+                PUNYA MASUKAN, IDE ATAU SARAN
+                UNTUK KAMI? HUBUNGI NOMOR:
+            </div>
+
+            <div class="feedback-phone">
+                0853-6839-0400
+            </div>
+
+            <div class="feedback-footer">
+                KAMI SIAP MENDENGARKAN ANDA
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- TITLE -->
+
+<div class="topbar">
+
+    <div class="running-text-box" aria-label="Moto bengkel">
+        <div class="running-text-static">⚒ PRESISI • KUALITAS • KEKUATAN • KEPERCAYAAN ⚒</div>
+        <div class="running-text-separator">:</div>
+        <div class="running-text-window">
+            <div class="running-text-track">
+                <span>KEPUASAN PELANGGAN, KUALITAS PENGERJAAN, DAN KEPERCAYAAN ADALAH PRIORITAS KAMI.</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- SUMMARY -->
+
+<div class="summary">
+
+    <div class="card">
+
+        <div class="card-label">
+            TOTAL BAHAN
+        </div>
+
+        <div class="card-value green" id="materialSummary">
+            RP0
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-label">
+            UPAH KERJA
+        </div>
+
+        <div class="card-value gold" id="laborSummary">
+            RP0
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-label">
+            TOTAL
+        </div>
+
+        <div class="card-value" id="projectSummary">
+            RP0
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CONTENT -->
+
+<div class="content">
+
+    <div class="left">
+
+        <!-- INFORMASI PROYEK -->
+
+        <div class="panel">
+
+            <div class="panel-title">
+                INFORMASI PROYEK
+            </div>
+
+            <div class="form-grid">
+
+                <!-- BARIS 1 -->
+
+                <div class="form-group">
+
+                    <label>NAMA PROYEK</label>
+
+                    <input id="projectName"
+                    placeholder="NAMA PROYEK">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>NAMA PELANGGAN</label>
+
+                    <input id="customer"
+                    placeholder="NAMA PELANGGAN">
+
+                </div>
+
+                <!-- BARIS 2 -->
+
+                <div class="form-group">
+
+                    <label>NO HP PELANGGAN</label>
+
+                    <input id="customerPhone"
+                    type="tel"
+                    inputmode="tel"
+                    placeholder="NO HP PELANGGAN">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>NAMA TUKANG</label>
+
+                    <input id="workerName"
+                    placeholder="NAMA TUKANG">
+
+                </div>
+
+                <!-- BARIS 3 -->
+
+                <div class="form-group">
+
+                    <label>LEBAR (METER)</label>
+
+                    <input type="number"
+                    id="width"
+                    placeholder="LEBAR"
+                    min="0"
+                    step="0.01">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>TINGGI (METER)</label>
+
+                    <input type="number"
+                    id="height"
+                    placeholder="TINGGI"
+                    min="0"
+                    step="0.01">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- DAFTAR MATERIAL -->
+
+        <div class="panel">
+
+            <div class="panel-title">
+                DAFTAR MATERIAL
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>MATERIAL</th>
+                            <th>JUMLAH</th>
+                            <th>SATUAN</th>
+                            <th>HARGA SATUAN</th>
+                            <th>TOTAL</th>
+                            <th></th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="materialTable"></tbody>
+
+                </table>
+
+            </div>
+
+            <button class="add-btn"
+            onclick="addMaterial()">
+                + TAMBAH MATERIAL
+            </button>
+
+        </div>
+
+        <!-- BIAYA PENGERJAAN -->
+
+        <div class="panel">
+
+            <div class="panel-title">
+                BIAYA PENGERJAAN
+            </div>
+
+            <div class="form-group">
+
+                <label>ONGKOS UPAH (RP)</label>
+
+                <input type="text"
+                id="labor"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="MASUKKAN ONGKOS UPAH">
+
+            </div>
+
+            <div class="form-group" style="margin-top:16px">
+
+                <label>CATATAN</label>
+
+                <input id="notes"
+                placeholder="CATATAN TAMBAHAN PROYEK">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="right">
+
+        <button class="action-btn print-btn"
+        onclick="window.print()">
+            🖨 CETAK ESTIMASI
+        </button>
+
+        <button class="action-btn reset-btn"
+        onclick="resetProject()">
+            ↻ RESET PROYEK
+        </button>
+
+    </div>
+
+</div>
+
+</main>
+
+<script>
+
+/* DATA MATERIAL */
+
+const materials = [];
+
+
+/* FORMAT ANGKA */
+
+function formatNumber(value) {
+
+    const digits = String(value ?? "").replace(/\D/g, "");
+
+    if (!digits) return "";
+
+    return Number(digits).toLocaleString("id-ID");
+
+}
+
+
+function parseNumber(value) {
+
+    return Number(
+        String(value ?? "").replace(/\D/g, "")
+    ) || 0;
+
+}
+
+
+function rupiah(value) {
+
+    return "RP" + Number(value || 0).toLocaleString("id-ID");
+
+}
+
+
+/* ESCAPE HTML */
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, char => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+
+    }[char]));
+
+}
+
+
+/* FORMAT INPUT RUPIAH */
+
+function formatInputLive(input, callback) {
+
+    input.addEventListener("input", function() {
+
+        const oldValue = this.value;
+
+        const oldCursor = this.selectionStart ?? oldValue.length;
+
+        const digitsBeforeCursor = oldValue
+            .slice(0, oldCursor)
+            .replace(/\D/g, "").length;
+
+        const digits = oldValue.replace(/\D/g, "");
+
+        const formatted = digits
+            ? Number(digits).toLocaleString("id-ID")
+            : "";
+
+        this.value = formatted;
+
+        let newCursor = formatted.length;
+
+        if (digitsBeforeCursor === 0) {
+
+            newCursor = 0;
+
+        } else {
+
+            let digitCount = 0;
+
+            for (let i = 0; i < formatted.length; i++) {
+
+                if (/\d/.test(formatted[i])) {
+
+                    digitCount++;
+
+                }
+
+                if (digitCount >= digitsBeforeCursor) {
+
+                    newCursor = i + 1;
+
+                    break;
+
+                }
+
+            }
+
+        }
+
+        this.setSelectionRange(newCursor, newCursor);
+
+        if (callback) callback();
+
+    });
+
+}
+
+
+/* RENDER MATERIAL */
+
+function renderMaterials() {
+
+    const table = document.getElementById("materialTable");
+
+    table.innerHTML = "";
+
+    materials.forEach((item, index) => {
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+
+            <td>
+
+                <input class="material-name"
+                    placeholder="NAMA MATERIAL"
+                    value="${escapeHTML(item.name)}"
+                    data-field="name">
+
+            </td>
+
+            <td>
+
+                <input type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="JUMLAH"
+                    value="${item.qty}"
+                    data-field="qty">
+
+            </td>
+
+            <td>
+
+                <input
+                    placeholder="SATUAN"
+                    value="${escapeHTML(item.unit)}"
+                    data-field="unit">
+
+            </td>
+
+            <td>
+
+                <input type="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    placeholder="HARGA"
+                    value="${formatNumber(item.price)}"
+                    data-field="price">
+
+            </td>
+
+            <td class="total-cell" id="rowTotal${index}">
+                ${rupiah(item.qty * item.price)}
+            </td>
+
+            <td>
+
+                <button class="delete-btn"
+                data-delete="${index}">
+                    ✕
+                </button>
+
+            </td>
+
+        `;
+
+        table.appendChild(row);
+
+
+        /* NAMA MATERIAL */
+
+        const nameInput = row.querySelector('[data-field="name"]');
+
+        nameInput.addEventListener("input", function() {
+
+            const cursor = this.selectionStart;
+
+            this.value = this.value.toUpperCase();
+
+            materials[index].name = this.value;
+
+            try {
+                this.setSelectionRange(cursor, cursor);
+            } catch (error) {}
+
+        });
+
+
+        /* JUMLAH */
+
+        row.querySelector('[data-field="qty"]')
+        .addEventListener("input", function() {
+
+            materials[index].qty = Number(this.value) || 0;
+
+            calculate();
+
+        });
+
+
+        /* SATUAN */
+
+        const unitInput = row.querySelector('[data-field="unit"]');
+
+        unitInput.addEventListener("input", function() {
+
+            const cursor = this.selectionStart;
+
+            this.value = this.value.toUpperCase();
+
+            materials[index].unit = this.value;
+
+            try {
+                this.setSelectionRange(cursor, cursor);
+            } catch (error) {}
+
+        });
+
+
+        /* HARGA */
+
+        const priceInput = row.querySelector('[data-field="price"]');
+
+        formatInputLive(priceInput, function() {
+
+            materials[index].price = parseNumber(priceInput.value);
+
+            calculate();
+
+        });
+
+
+        /* HAPUS */
+
+        row.querySelector('[data-delete]')
+        .addEventListener("click", function() {
+
+            removeMaterial(index);
+
+        });
+
+    });
+
+    calculate();
+
+}
+
+
+/* TAMBAH MATERIAL */
+
+function addMaterial() {
+
+    materials.push({
+
+        name: "",
+        qty: "",
+        unit: "",
+        price: 0
+
+    });
+
+    renderMaterials();
+
+    const inputs = document.querySelectorAll(".material-name");
+
+    if (inputs.length > 0) {
+
+        inputs[inputs.length - 1].focus();
+
+    }
+
+}
+
+
+/* HAPUS MATERIAL */
+
+function removeMaterial(index) {
+
+    materials.splice(index, 1);
+
+    renderMaterials();
+
+}
+
+
+/* KALKULASI */
+
+function calculate() {
+
+    let materialTotal = 0;
+
+    materials.forEach((item, index) => {
+
+        const qty = Number(item.qty) || 0;
+
+        const price = Number(item.price) || 0;
+
+        const total = qty * price;
+
+        materialTotal += total;
+
+        const cell = document.getElementById("rowTotal" + index);
+
+        if (cell) {
+
+            cell.textContent = rupiah(total);
+
+        }
+
+    });
+
+
+    const labor = parseNumber(
+        document.getElementById("labor").value
+    );
+
+    const grandTotal = materialTotal + labor;
+
+
+    const legacyGrandTotal = document.getElementById("grandTotal");
+    if (legacyGrandTotal) {
+        legacyGrandTotal.textContent = rupiah(grandTotal);
+    }
+
+    document.getElementById("materialSummary").textContent =
+        rupiah(materialTotal);
+
+    document.getElementById("laborSummary").textContent =
+        rupiah(labor);
+
+    document.getElementById("projectSummary").textContent =
+        rupiah(grandTotal);
+
+}
+
+
+/* FORMAT ONGKOS */
+
+const laborInput = document.getElementById("labor");
+
+formatInputLive(laborInput, calculate);
+
+
+/* UPPERCASE INPUT */
+
+function bindUppercaseInput(element) {
+
+    element.addEventListener("input", function() {
+
+        const cursor = this.selectionStart;
+
+        this.value = this.value.toUpperCase();
+
+        try {
+            this.setSelectionRange(cursor, cursor);
+        } catch (error) {}
+
+    });
+
+}
+
+
+bindUppercaseInput(document.getElementById("projectName"));
+
+bindUppercaseInput(document.getElementById("customer"));
+
+bindUppercaseInput(document.getElementById("customerPhone"));
+
+bindUppercaseInput(document.getElementById("workerName"));
+
+bindUppercaseInput(document.getElementById("notes"));
+
+
+/* RESET */
+
+function resetProject() {
+
+    if (!confirm("KOSONGKAN SELURUH PROYEK?")) return;
+
+    document.getElementById("projectName").value = "";
+
+    document.getElementById("customer").value = "";
+
+    document.getElementById("customerPhone").value = "";
+
+    document.getElementById("workerName").value = "";
+
+    document.getElementById("width").value = "";
+
+    document.getElementById("height").value = "";
+
+    document.getElementById("labor").value = "";
+
+    document.getElementById("notes").value = "";
+
+    materials.splice(0, materials.length);
+
+    renderMaterials();
+
+    calculate();
+
+}
+
+
+/* UKURAN */
+
+document.getElementById("width")
+.addEventListener("input", calculate);
+
+document.getElementById("height")
+.addEventListener("input", calculate);
+
+
+/* JAM MEDAN WIB GMT+7 */
+
+function updateMedanClock() {
+
+    const now = new Date();
+
+    const time = new Intl.DateTimeFormat("id-ID", {
+
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+
+    });
+
+    const date = new Intl.DateTimeFormat("id-ID", {
+
+        timeZone: "Asia/Jakarta",
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+
+    });
+
+    document.getElementById("medanClock").textContent =
+        time.format(now);
+
+    document.getElementById("medanDate").textContent =
+        date.format(now).toUpperCase();
+
+}
+
+updateMedanClock();
+
+setInterval(updateMedanClock, 1000);
+
+
+/* START BERSIH */
+
+document.getElementById("projectName").value = "";
+
+document.getElementById("customer").value = "";
+
+document.getElementById("customerPhone").value = "";
+
+document.getElementById("workerName").value = "";
+
+document.getElementById("width").value = "";
+
+document.getElementById("height").value = "";
+
+document.getElementById("labor").value = "";
+
+document.getElementById("notes").value = "";
+
+materials.splice(0, materials.length);
+
+renderMaterials();
+
+calculate();
+
+</script>
+
+</body>
+</html>
