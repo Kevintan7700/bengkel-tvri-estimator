@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -569,66 +570,54 @@ td input {
 }
 
 @media(max-width:700px) {
-
-    .main {
-        padding: 15px;
-    }
-
-    .summary {
-        grid-template-columns: 1fr;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-    }
-
-    .topbar {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .business-header {
-        padding: 18px;
-    }
-
-    .header-top {
-        grid-template-columns: 1fr;
-    }
-
-    .business-brand {
-        grid-column: auto;
-        width: 100%;
-        min-width: 0;
-    }
-
-    .business-name {
-        font-size: 20px;
-    }
-
-    .clock-box,
-    .feedback-box {
-        width: 100%;
-        min-width: 0;
-        height: 145px;
-    }
-
-    .feedback-phone {
-        font-size: 18px;
-    }
-
-    .business-contact {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    table {
-        min-width: 700px;
-    }
-
-    .panel {
-        padding: 18px;
-    }
+    body { font-size: 14px; }
+    .main { padding: 10px; }
+    .business-header { padding: 12px; margin-bottom: 14px; }
+    .header-top { grid-template-columns: 1fr; gap: 10px; }
+    .business-brand { width: 100%; min-width: 0; min-height: 0; padding: 14px; }
+    .business-name { font-size: clamp(17px, 5vw, 21px); line-height: 1.25; }
+    .business-type { font-size: 11px; }
+    .business-contact { flex-direction: column; gap: 6px; font-size: 10px; }
+    .clock-box, .feedback-box { width: 100%; min-width: 0; height: auto; min-height: 130px; padding: 14px; }
+    #medanClock { font-size: 32px; }
+    .feedback-phone { font-size: 18px; }
+    .running-text-box { width: 100%; min-width: 0; padding: 8px; gap: 5px; }
+    .running-text-static { font-size: 8px; letter-spacing: 0; }
+    .running-text-separator { font-size: 10px; }
+    .running-text-track { font-size: 10px; }
+    .summary { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .summary .card:last-child { grid-column: 1 / -1; }
+    .card { padding: 12px; border-radius: 12px; }
+    .card-label { font-size: 10px; }
+    .card-value { font-size: 20px; margin-top: 8px; }
+    .content { grid-template-columns: 1fr; gap: 10px; }
+    .panel { padding: 14px; margin-bottom: 12px; border-radius: 12px; }
+    .panel-title { font-size: 15px; margin-bottom: 14px; }
+    .form-grid { grid-template-columns: 1fr; gap: 12px; }
+    label { font-size: 11px; margin-bottom: 6px; }
+    input { font-size: 16px; padding: 12px; }
+    .table-wrap { overflow: visible; }
+    table { min-width: 0; width: 100%; }
+    table thead { display: none; }
+    table tbody, table tr, table td { display: block; width: 100%; }
+    table tr { border: 1px solid #2c4034; border-radius: 12px; padding: 10px; margin-bottom: 12px; background: #0e1712; }
+    table td { border: 0; padding: 6px 0; font-size: 12px; }
+    table td::before { content: attr(data-label); display: block; color: #91a397; font-size: 10px; margin-bottom: 5px; font-weight: 700; }
+    table td.total-cell { padding: 9px 0; font-size: 15px; }
+    table td.total-cell::before { content: 'TOTAL MATERIAL'; }
+    table td:last-child { text-align: right; }
+    table td:last-child::before { display: none; }
+    td input { min-width: 0; font-size: 16px; }
+    .material-name { min-width: 0; }
+    .delete-btn { min-width: 42px; min-height: 42px; }
+    .add-btn { width: 100%; padding: 14px; font-size: 14px; }
+    .action-btn { padding: 15px; font-size: 14px; }
+    .right { display: flex; flex-direction: column; gap: 2px; }
+}
+@media(max-width:380px) {
+    .running-text-static { font-size: 7px; }
+    .card-value { font-size: 18px; }
+    .business-contact { overflow-wrap: anywhere; }
 }
 
 /* PRINT */
@@ -1137,7 +1126,7 @@ function renderMaterials() {
 
         row.innerHTML = `
 
-            <td>
+            <td data-label="MATERIAL">
 
                 <input class="material-name"
                     placeholder="NAMA MATERIAL"
@@ -1146,7 +1135,7 @@ function renderMaterials() {
 
             </td>
 
-            <td>
+            <td data-label="JUMLAH">
 
                 <input type="number"
                     min="0"
@@ -1157,7 +1146,7 @@ function renderMaterials() {
 
             </td>
 
-            <td>
+            <td data-label="SATUAN">
 
                 <input
                     placeholder="SATUAN"
@@ -1166,7 +1155,7 @@ function renderMaterials() {
 
             </td>
 
-            <td>
+            <td data-label="HARGA SATUAN">
 
                 <input type="text"
                     inputmode="numeric"
@@ -1177,7 +1166,7 @@ function renderMaterials() {
 
             </td>
 
-            <td class="total-cell" id="rowTotal${index}">
+            <td data-label="TOTAL" class="total-cell" id="rowTotal${index}">
                 ${rupiah(item.qty * item.price)}
             </td>
 
